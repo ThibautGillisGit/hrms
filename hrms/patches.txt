@@ -57,3 +57,5 @@ hrms.patches.v16_0.set_job_offer_in_employee
 hrms.patches.v16_0.delete_old_salary_slip_print_formats
 hrms.patches.v16_0.delete_job_offer_print_format
 hrms.patches.v16_0.set_draft_status_in_job_offer
+hrms.patches.v16_0.set_hr_data_retention_defaults #2026-11-15
+hrms.patches.v16_0.set_default_salary_slip_password_policy

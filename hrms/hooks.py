@@ -240,6 +240,7 @@ doc_events = {
 	"Attendance Request": {"on_submit": "hrms.telemetry.on_attendance_request_submit"},
 	"Shift Request": {"on_submit": "hrms.telemetry.on_shift_request_submit"},
 	"Employee Checkin": {"after_insert": "hrms.telemetry.on_employee_checkin"},
+	"Job Applicant": {"after_rename": "hrms.hr.data_retention.delete_files_after_erasure_request"},
 	"Payroll Entry": {"on_submit": "hrms.telemetry.on_payroll_entry_submit"},
 	"Job Offer": {
 		"on_submit": "hrms.telemetry.on_job_offer_submit",
@@ -276,6 +277,7 @@ scheduler_events = {
 		"hrms.hr.doctype.shift_assignment.shift_assignment.mark_expired_shift_assignments_as_inactive",
 		"hrms.hr.doctype.job_opening.job_opening.close_expired_job_openings",
 		"hrms.telemetry.capture_daily_attendance_pulse",
+		"hrms.hr.data_retention.apply_hr_data_retention",
 	],
 	"daily_long": [
 		"hrms.hr.doctype.leave_ledger_entry.leave_ledger_entry.process_expired_allocation",
@@ -362,6 +364,24 @@ ignore_links_on_delete = ["PWA Notification"]
 
 # User Data Protection
 # --------------------
+
+# Record types reached by Frappe's Personal Data Download Request (GDPR Art. 15) and
+# Personal Data Deletion Request (Art. 17).
+# Employee and Employee Checkin only get partial redaction (the person's name and e-mail are
+# replaced), because employment and working-time records must be kept by law (Art. 17(3)(b)).
+# Check-ins are matched on their owner, i.e. the ones the employee made from the app.
+# A Job Applicant is fully redacted and renamed, because its name is the applicant's e-mail;
+# the CV is deleted by the after_rename hook in hrms.hr.data_retention.
+user_data_fields = [
+	{"doctype": "Employee", "filter_by": "user_id", "partial": 1},
+	{"doctype": "Employee Checkin", "filter_by": "owner", "partial": 1},
+	{
+		"doctype": "Job Applicant",
+		"filter_by": "email_id",
+		"redact_fields": ["applicant_name", "phone_number", "cover_letter", "resume_link", "notes"],
+		"rename": 1,
+	},
+]
 
 # user_data_fields = [
 # 	{

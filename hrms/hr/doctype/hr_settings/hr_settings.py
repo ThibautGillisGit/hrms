@@ -25,6 +25,7 @@ class HRSettings(Document):
 		allow_multiple_shift_assignments: DF.Check
 		auto_leave_encashment: DF.Check
 		check_vacancies: DF.Check
+		checkin_location_retention_days: DF.Int
 		emp_created_by: DF.Literal["Naming Series", "Employee Number", "Full Name"]
 		enable_multi_currency_expense_claim: DF.Check
 		exit_questionnaire_notification_template: DF.Link | None
@@ -40,6 +41,7 @@ class HRSettings(Document):
 		leave_status_notification_template: DF.Link | None
 		prevent_self_expense_approval: DF.Check
 		prevent_self_leave_approval: DF.Check
+		rejected_applicant_retention_days: DF.Int
 		remind_before: DF.Time | None
 		restrict_backdated_leave_application: DF.Check
 		retirement_age: DF.Data | None

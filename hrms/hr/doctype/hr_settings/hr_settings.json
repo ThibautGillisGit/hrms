@@ -46,6 +46,7 @@
   "attendance_settings_section",
   "allow_employee_checkin_from_mobile_app",
   "allow_geolocation_tracking",
+  "checkin_location_retention_days",
   "tenure_tab",
   "employee_exit_settings_section",
   "exit_questionnaire_web_form",
@@ -60,7 +61,8 @@
   "feedback_reminder_notification_template",
   "column_break_4",
   "hiring_sender",
-  "hiring_sender_email"
+  "hiring_sender_email",
+  "rejected_applicant_retention_days"
  ],
  "fields": [
   {
@@ -274,6 +276,14 @@
    "read_only": 1
   },
   {
+   "default": "180",
+   "description": "Rejected job applicants not updated for this many days are anonymised and their CVs deleted by a daily job. Set to 0 to keep them indefinitely.",
+   "fieldname": "rejected_applicant_retention_days",
+   "fieldtype": "Int",
+   "label": "Rejected Applicant Retention (Days)",
+   "non_negative": 1
+  },
+  {
    "default": "0",
    "fieldname": "allow_multiple_shift_assignments",
    "fieldtype": "Check",
@@ -295,6 +305,14 @@
    "fieldname": "allow_geolocation_tracking",
    "fieldtype": "Check",
    "label": "Allow Geolocation Tracking"
+  },
+  {
+   "default": "90",
+   "description": "The latitude and longitude of check-ins older than this are erased by a daily job. The check-in time is kept. Set to 0 to keep locations indefinitely.",
+   "fieldname": "checkin_location_retention_days",
+   "fieldtype": "Int",
+   "label": "Check-in Location Retention (Days)",
+   "non_negative": 1
   },
   {
    "fieldname": "attendance_settings_section",
@@ -390,7 +408,7 @@
  "idx": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-10-06 14:00:00.000000",
+ "modified": "2026-11-15 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "HR Settings",
